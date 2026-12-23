@@ -9,6 +9,8 @@
            or a direct .mp4 link from your video host. Leave '' to show the colored placeholder.
    poster: (optional) thumbnail picture shown before the video plays, e.g. 'thumbs/aurora.jpg' or a full
            https link. Leave '' and the site shows the first frame of the video instead.
+   ai    : (optional) add  ai: true  to show a small "AI" badge in the video's top-left corner
+           (on the card, the thumbnail and the pop-up). Remove it or set ai: false to hide it.
    hue   : placeholder color (0-360), only used while src and poster are empty
    sample: no longer used, safe to ignore
    Keep the commas between lines and the quotes around text.
