@@ -16,7 +16,7 @@
    Keep the commas between lines and the quotes around text.
    ========================================================== */
 window.SHORTS = [
-  { title: 'Beauty Event Jeddah',          kind: 'Event recap',    dur: '1:00', hue: 190, role: 'Edit · sound design · color',         poster: 'https://pub-be1388614de444c581c12a700d1bf992.r2.dev/mayam.jpg', src: 'https://pub-34bb1b1a86f74630a4091e4c415dc302.r2.dev/Mayam%20Reel%201.mp4', sample: true, ai: true },
+  { title: 'Beauty Event Jeddah',          kind: 'Event recap',    dur: '1:00', hue: 190, role: 'Edit · sound design · color',         poster: 'https://pub-be1388614de444c581c12a700d1bf992.r2.dev/mayam.jpg', src: 'https://pub-34bb1b1a86f74630a4091e4c415dc302.r2.dev/Mayam%20Reel%201.mp4', sample: true },
   { title: 'Talking Head Content',         kind: 'Marketing tips', dur: '0:42', hue: 24,  role: 'Edit · motion tracking · captions',   poster: 'https://pub-be1388614de444c581c12a700d1bf992.r2.dev/ugc%202.jpg', src: 'https://pub-34bb1b1a86f74630a4091e4c415dc302.r2.dev/Bishoy%20Media%20Buyer%2011%20Fhd.mp4', sample: true },
   { title: 'Talking Head Doctor',          kind: 'Medical info',   dur: '0:38', hue: 340, role: 'Edit · color · motion',               poster: 'https://pub-be1388614de444c581c12a700d1bf992.r2.dev/ugc%203%20doctor.jpg', src: 'https://pub-34bb1b1a86f74630a4091e4c415dc302.r2.dev/Fc%20Clinic%20Reel%204%20PORTFOLIO.mp4', sample: true },
   { title: 'Jewelry Store',                kind: 'Store ad',       dur: '0:16', hue: 210, role: 'Edit · b-roll · color',               poster: 'https://pub-be1388614de444c581c12a700d1bf992.r2.dev/jewelery%20store.jpg', src: 'https://pub-34bb1b1a86f74630a4091e4c415dc302.r2.dev/Louis%20Jewl%20Bag%20PORTFOLIO.mp4', sample: true },
