@@ -282,6 +282,15 @@ html.anim-init .rv, html.anim-init .rv-photo, html.anim-init .rv-line { transiti
 .thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .film .frame .thumb { transition: transform 6s ease-out; }
 .film .frame.hovering .thumb { transform: scale(1.06); }
+.ai-badge { position: absolute; z-index: 4; top: 12px; left: 12px; height: 26px; padding: 0 8px 0 6px;
+  display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; pointer-events: auto; cursor: default;
+  color: #fff; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.28);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; }
+.ai-badge svg { width: 14px; height: 14px; fill: var(--accent); }
+.ai-badge b { font-weight: 500; }
+.film .frame .ai-badge { top: 10px; left: 10px; }
+.player .p-frame .ai-badge { top: 12px; left: 12px; }
 .film .frame .snd-btn { top: 10px; right: 10px; width: 30px; height: 30px; }
 
 /* services */
@@ -485,6 +494,9 @@ const PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>';
 const thumbSrc = (u) => (u && !u.includes('#')) ? u + '#t=0.1' : u;
 const thumbImg = (x) => x.poster ? `<img class="thumb" src="${x.poster}" alt="" loading="lazy" decoding="async">` : '';
 const posterAttr = (x) => x.poster ? ` poster="${x.poster}"` : '';
+/* "AI" badge: add  ai: true  to a video's line in videos.js to show it */
+const AI_BADGE = '<span class="ai-badge" title="AI-generated video" aria-label="AI-generated video" role="img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg><b>AI</b></span>';
+const aiBadge = (x) => x.ai ? AI_BADGE : '';
 ring.innerHTML = SHORTS.map((w, i) => `
   <article class="card${w.src ? ' has-video' : ''}" style="--h:${w.hue}; --dur:${secs(w.dur)}s" aria-label="${w.title}">
     <div class="screen">
@@ -492,6 +504,7 @@ ring.innerHTML = SHORTS.map((w, i) => `
       ${thumbImg(w)}
       ${w.src ? `<video src="${w.poster ? w.src : thumbSrc(w.src)}"${posterAttr(w)} playsinline loop preload="metadata"></video>` : ''}
       <span class="playbtn">${PLAY_SVG}</span>
+      ${aiBadge(w)}
       ${w.src ? '<button type="button" class="snd-btn" aria-label="Mute"></button>' : ''}
       <div class="cap"><h3>${w.title}</h3><div class="bar"><i></i></div><div class="t"><span class="cur">0:00</span><span>${w.dur}</span></div></div>
     </div>
@@ -720,6 +733,7 @@ $('#films-grid').innerHTML = FILMS.map((f, i) => `
       ${f.src ? `<video src="${f.poster ? f.src : thumbSrc(f.src)}"${posterAttr(f)} muted playsinline loop preload="metadata"></video>` : ''}
       <span class="playbtn">${PLAY_SVG}</span>
       ${canHover ? '<span class="hint">Click to watch</span>' : ''}
+      ${aiBadge(f)}
       ${f.src ? '<button type="button" class="snd-btn" aria-label="Mute"></button>' : ''}
       <span class="dur">${f.dur}</span>
       <div class="pbar"><i></i></div>
@@ -766,9 +780,9 @@ function openPlayer(i, kind = 'film') {
   document.querySelectorAll('.film .frame video').forEach((v) => v.pause());
   playerOpen = true; syncShort();
   pFrame.style.setProperty('--h', f.hue);
-  pFrame.innerHTML = f.src
+  pFrame.innerHTML = aiBadge(f) + (f.src
     ? `<video src="${f.src}"${posterAttr(f)} controls autoplay playsinline></video>`
-    : `<div class="art"><b>${String(i + 1).padStart(2, '0')}</b></div><div class="p-empty"><span>Sample · add the video file to play it here</span></div>`;
+    : `<div class="art"><b>${String(i + 1).padStart(2, '0')}</b></div><div class="p-empty"><span>Sample · add the video file to play it here</span></div>`);
   $('#p-title').textContent = f.title;
   $('#p-sub').textContent = `${f.kind} · ${f.dur}`;
   document.documentElement.style.overflow = 'hidden';
